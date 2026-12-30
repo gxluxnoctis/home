@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metalheart</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <main class="hero">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="blur soft" aria-hidden="true"></div>
+    <div class="blur strong" aria-hidden="true"></div>
+    <p id="status" class="status" role="status">모델 불러오는 중</p>
+    <!-- CC BY 4.0 모델이라 출처 표기가 필요합니다. -->
+    <p class="credit">
+      3D: <a href="https://sketchfab.com/3d-models/organic-metal-heart-shape-d7efe481e3ff47fe8df9c06df743b0d1">Organic Metal Heart Shape</a>,
+      <a href="https://sketchfab.com/secretsky2k">secretsky2k</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
+    </p>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

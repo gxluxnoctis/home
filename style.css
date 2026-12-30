@@ -1,0 +1,24 @@
+:root { --paper: #f7f7f8; --ink: #14191c; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+.hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 좌상단·우하단 블러. 약한 층 위에 강한 층을 겹쳐 모서리로 갈수록 흐려집니다. */
+.blur {
+  --mask: linear-gradient(to bottom right, #000 var(--full), transparent var(--fade), transparent calc(100% - var(--fade)), #000 calc(100% - var(--full)));
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--radius)); backdrop-filter: blur(var(--radius));
+  -webkit-mask-image: var(--mask); mask-image: var(--mask);
+}
+.blur.soft { --radius: 4px; --full: 13%; --fade: 30%; }
+.blur.strong { --radius: 14px; --full: 4%; --fade: 23%; }
+.status, .credit { position: absolute; margin: 0; bottom: 20px; font-size: 13px; line-height: 1.5; }
+.status { right: 24px; font-variant-numeric: tabular-nums; }
+.credit { left: 24px; padding: 2px 6px; font-size: 11px; color: #707478; background: var(--paper); }
+.credit a { color: inherit; text-underline-offset: 3px; }
+.credit a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .credit { left: 16px; bottom: 14px; }
+  .status { right: 16px; bottom: 56px; }
+}
