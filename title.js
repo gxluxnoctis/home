@@ -44,7 +44,6 @@ const WRITE = 60; // 다음 칸이 시작되는 간격(ms)
 const SCRAMBLE = 360; // 한 칸에서 글자가 바뀌는 시간(ms)
 const SWAP = 45; // 글자가 바뀌는 빠르기(ms)
 
-const era = document.querySelector('.era');
 const pool = Object.keys(GLYPHS).filter((ch) => ch !== ' ');
 const draw = (tag, attrs, parent) => {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -53,7 +52,14 @@ const draw = (tag, attrs, parent) => {
   return el;
 };
 
-function write() {
+// 쓰는 도중에 다시 시작하면 앞의 것은 멈춥니다.
+const runs = new WeakMap();
+const start = (el) => { const run = {}; runs.set(el, run); return () => runs.get(el) === run; };
+
+function write(era) {
+  const active = start(era);
+  era.querySelector('svg')?.remove();
+  era.classList.remove('done');
   const svg = draw('svg', { viewBox: '0 0 462 218', 'aria-hidden': 'true' });
   const defs = draw('defs', {}, svg);
   const shadow = draw('filter', { id: 'era-shadow', filterUnits: 'userSpaceOnUse', x: -41, y: 0, width: 503, height: 218, 'color-interpolation-filters': 'sRGB' }, defs);
@@ -75,6 +81,7 @@ function write() {
 
   const begin = performance.now();
   const frame = (time) => {
+    if (!active()) return;
     const t = Math.max(0, time - begin);
     cells.forEach((cell, i) => {
       const own = t - i * WRITE;
@@ -101,13 +108,15 @@ function write() {
 // 오른쪽 세로 글자(GENESIS, LUX NOCTIS). 웹 글꼴이라 글자만 바꿔 씁니다.
 const LETTERS = 'ABCDEGHKNOPRSUXZ023456789';
 function writeText(el, delay = 0) {
-  const text = el.textContent;
+  const active = start(el);
+  const text = (el.dataset.text ??= el.textContent);
   const end = (text.length - 1) * WRITE + SCRAMBLE;
   const begin = performance.now() + delay;
   let last = -1;
   el.textContent = '';
   el.classList.add('live');
   const frame = (time) => {
+    if (!active()) return;
     const t = time - begin;
     if (t < 0) return requestAnimationFrame(frame);
     if (t >= end) { el.textContent = text; return; }
@@ -123,9 +132,12 @@ function writeText(el, delay = 0) {
   requestAnimationFrame(frame);
 }
 
-if (document.documentElement.classList.contains('motion')) {
-  if (era.querySelector('img')) write();
-  document.querySelectorAll('.side').forEach((el) => writeText(el));
-  // home-v4의 두 줄 제목: 둘째 줄이 0.3초 뒤에 따라와 1초 안에 끝납니다.
-  document.querySelectorAll('.era-line').forEach((el, i) => writeText(el, i * 300));
+// 왼쪽 타이틀 하나를 처음부터 씁니다. 두 줄 제목은 둘째 줄이 0.3초 뒤에 따라와 1초 안에 끝납니다.
+export function play(era) {
+  if (!document.documentElement.classList.contains('motion')) return;
+  if (era.querySelector('img')) write(era);
+  era.querySelectorAll('.era-line').forEach((el, i) => writeText(el, i * 300));
 }
+
+play(document.querySelector('.era:not([hidden])'));
+if (document.documentElement.classList.contains('motion')) document.querySelectorAll('.side').forEach((el) => writeText(el));
