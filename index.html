@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="home-v2.css">
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="title-noto.css">
-  <link rel="stylesheet" href="title-switch.css">
   <script>
     // 움직임 줄이기 설정이 아니면 등장 효과를 켭니다.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
@@ -62,8 +61,7 @@
           </div>
         </div>
         <i class="x x1" aria-hidden="true"></i><i class="x x2" aria-hidden="true"></i>
-        <h1 id="title-noto" class="era noto" aria-label="NANANA AYEYEY"><span class="era-line" aria-hidden="true">NANANA</span><span class="era-line" aria-hidden="true">AYEYEY</span></h1>
-        <h1 id="title-era" class="era" hidden><img src="assets/new-era.svg" alt="a New Era" width="462" height="218"></h1>
+        <h1 class="era noto" aria-label="NANANA AYEYEY"><span class="era-line" aria-hidden="true">NANANA</span><span class="era-line" aria-hidden="true">AYEYEY</span></h1>
         <a class="cta" href="#">신청서 양식 바로가기 <span class="arrow">→</span></a>
       </section>
 
@@ -96,11 +94,6 @@
       </section>
     </main>
 
-    <div class="switch" role="group" aria-label="타이틀 바꾸기">
-      <button type="button" data-title="title-noto" aria-pressed="true">NANANA</button>
-      <button type="button" data-title="title-era" aria-pressed="false">A NEW ERA</button>
-    </div>
-
     <div class="deco" aria-hidden="true">
       <img class="wedge" src="assets/wedge.svg" alt="">
       <img class="barcode" src="assets/barcode.png" alt="">
@@ -113,7 +106,6 @@
     </div>
   </div>
   <script type="module" src="title.js" onerror="document.documentElement.classList.remove('motion')"></script>
-  <script type="module" src="title-switch.js"></script>
   <script type="module" src="motion.js" onerror="document.documentElement.classList.remove('motion')"></script>
 </body>
 </html>
