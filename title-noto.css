@@ -1,0 +1,9 @@
+/* home-v4.html의 왼쪽 타이틀: Noto Sans 128(디자인 px, 오른쪽 GENESIS와 같은 크기), 두 줄 */
+.era.noto {
+  left: calc(-40 * var(--u)); top: calc(268 * var(--u));
+  font-weight: 900; font-size: calc(128 * var(--u)); line-height: 1; white-space: nowrap;
+  color: transparent; background: linear-gradient(#eaeaea 52.4%, #c0c0c0); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(calc(3 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) #0000001a);
+}
+.era-line { display: block; height: 1em; }
+.motion .era-line:not(.live) { visibility: hidden; }
